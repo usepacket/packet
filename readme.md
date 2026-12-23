@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./packet_banner.png" alt="Packet" width="600" />
+  <img src="./packet_banner.png" alt="Packet" width="800" />
 </p>
 
 <p align="center">
   <b>ur friendly packet analyzer</b>
   <br />
-  a macOS app for capturing and analyzing network traffic.
+  see everything your Mac sends and receives.
 </p>
 
 <p align="center">
@@ -16,33 +16,19 @@
 
 ---
 
-## What is Packet?
-
-Packet is a lightweight, native-feeling network analyzer built for macOS. It lets you capture, inspect, and export network traffic in real time — all from a clean, modern interface.
-
-No terminal commands. No config files. Just open the app and start capturing.
+<p align="center">
+  <img src="./packet_screenshot.png" alt="A captured packet, with its bytes and the app it belongs to" width="800" />
+</p>
 
 ## Features
 
-### Free
-
-- **Live packet capture** — start, pause, and clear captures on any network interface
-- **Packet inspection** — view source/destination, protocol, hex dump, ASCII payload, and metadata
-- **Session management** — create multiple capture sessions, rename and switch between them
-- **Search & filter** — quickly find packets by protocol, address, or content
-- **Follow tail** — auto-scroll to keep up with incoming traffic
-- **Auto-updates** — always stay on the latest version
-
-### Pro
-
-- **Unlimited capture** — free tier caps at 500 packets per session, pro removes the limit
-- **PCAP export** — save your captures to `.pcap` files for use in other tools
-- **PCAP import** — load existing `.pcap` / `.pcapng` files for analysis
-- **App tracking** — see which applications are making network connections in real time, with icons, PIDs, and connection details
+- **Live capture** on any network interface, in as many sessions as you like
+- **Apps**: see which app a packet belongs to, and everything that app is talking to
+- **Filters** you can type or click, like `tcp port:443 -app:Safari`
+- **Bytes and conversations**: read what's inside a packet, or follow the whole connection
+- **Capture files**: open `.pcap` and `.pcapng`, save as `.pcap`
 
 ## Installation
-
-### Download
 
 Grab the latest `.dmg` from the [Releases](https://github.com/usepacket/packet/releases/latest) page.
 
@@ -51,28 +37,22 @@ Grab the latest `.dmg` from the [Releases](https://github.com/usepacket/packet/r
 | Apple Silicon (M1+) | `Packet_x.x.x_aarch64.dmg` |
 | Intel | `Packet_x.x.x_x64.dmg` |
 
-### BPF Permissions
+macOS doesn't let apps see network traffic by default. Packet sets that up the first time you open it, and asks for your password once.
 
-Packet needs read access to the Berkeley Packet Filter devices to capture traffic. Run this once after installing:
+> [!IMPORTANT]
+> Older versions told you to run `sudo chmod o+r /dev/bpf*`. You don't need that anymore. It lets every program on your Mac read your traffic, until you restart.
 
-```bash
-sudo chmod o+r /dev/bpf*
-```
+## Free and paid
 
-> [!NOTE]
-> The app will prompt you if this hasn't been set up yet.
+| | Free | With a license |
+|---|---|---|
+| Packets per session | 500 | Unlimited |
+| Apps | The first 3 | All of them |
+| Filters | Yes | Yes |
+| Open and save capture files | No | Yes |
 
-## Purchasing a License
+You can get a license at [usepacket.dev](https://usepacket.dev/#pricing). You pay once, and it includes a year of updates.
 
-Packet works out of the box for basic capture and inspection. To unlock pro features (unlimited capture, PCAP import/export, app tracking), you can purchase a license at [usepacket.dev](https://usepacket.dev).
+## Feedback & issues
 
-After purchasing, you'll receive a license key. Activate it in-app via the sidebar or through the activation modal.
-
-## System Requirements
-
-- **macOS** (Intel or Apple Silicon)
-- One-time BPF permission setup (see above)
-
-## Feedback & Issues
-
-Found a bug or have a feature request? [Open an issue](https://github.com/usepacket/packet/issues) — we'd love to hear from you.
+Found a bug or have an idea? [Open an issue](https://github.com/usepacket/packet/issues), we'd love to hear from you.
